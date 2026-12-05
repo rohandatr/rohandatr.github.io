@@ -203,5 +203,16 @@ $('#restore').onclick=function(){this.textContent=S.pro?'Pro is already active o
 var _b=$('#buy').onclick;$('#buy').onclick=function(){_b();if($('#mOut').innerHTML)runMatch()};
 lists();chips();pro();paper();
 </script>
+<script>
+(function(){var SKU='pro_unlock',URL='https://play.google.com/billing';
+async function svc(){try{if(window.getDigitalGoodsService)return await window.getDigitalGoodsService(URL)}catch(e){}return null}
+function unlock(){S.pro=true;save();pro();chips();paper();sheet(false);if($('#mOut').innerHTML)runMatch()}
+$('#buy').onclick=async function(){var b=this,s=await svc();if(!s){b.textContent='Available in the Android app';return}
+ try{var pr=new PaymentRequest([{supportedMethods:URL,data:{sku:SKU}}],{total:{label:'Total',amount:{currency:'USD',value:'0'}}});var r=await pr.show();try{await s.acknowledge(r.details.purchaseToken,'onetime')}catch(e){}await r.complete('success');unlock()}catch(e){}};
+$('#restore').onclick=async function(){var s=await svc(),b=this;if(!s){b.textContent='Restore works in the Android app';return}
+ try{var ps=await s.listPurchases();if(ps.some(function(p){return p.itemId===SKU})){unlock();b.textContent='Pro restored'}else b.textContent='No purchase found'}catch(e){b.textContent='Could not check purchases'}};
+svc().then(function(s){if(s&&!S.pro)s.listPurchases().then(function(ps){if(ps.some(function(p){return p.itemId===SKU}))unlock()}).catch(function(){})});
+})();
+</script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body>
 </html>
