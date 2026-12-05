@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.rohandatr.shortlist",
+        "sha256_cert_fingerprints": ["92:DA:89:43:BB:7E:8C:BB:93:8E:BF:FE:CB:BA:60:44:4F:4B:D6:4B:D4:CF:54:75:0D:21:CA:B3:F1:7B:44:73"]
+      }
+    }]
